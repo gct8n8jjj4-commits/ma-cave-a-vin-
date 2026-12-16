@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ma Cave">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Ma Cave — Carnet de cave</title>
+<style>
+:root{--bg:#100b0e;--panel:#1b1117;--panel2:#24151d;--line:#3a202d;--gold:#d8b878;--gold2:#f0d9a5;--wine:#7e263e;--cream:#f4ead9;--muted:#b7a7a5;--green:#9ebc9b;--red:#d78b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1727 0%,var(--bg) 58%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:calc(22px + env(safe-area-inset-top)) 20px 16px;max-width:760px;margin:auto}
+.eyebrow{font:10px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:32px;font-weight:400;margin:5px 0 3px;letter-spacing:.3px}h1 span{color:var(--gold)}
+.subtitle{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:0 16px 110px}
+.topline{display:flex;align-items:center;justify-content:space-between;margin:8px 4px 16px}
+.date{font:11px Arial,sans-serif;color:var(--muted)}
+.hero{border:1px solid #67404b;border-radius:18px;padding:20px;background:linear-gradient(135deg,#3b1728,#1b1117 70%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #a87c5260;border-radius:50%;right:-55px;top:-55px;box-shadow:0 0 0 14px #a87c5210,0 0 0 30px #a87c5208}
+.hero small{font:10px Arial,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.hero h2{font-size:23px;font-weight:400;margin:9px 0 4px}.hero p{font:12px/1.6 Arial,sans-serif;color:#d0bfc0;margin:0;max-width:75%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 23px}
+.stat{background:#1b1117;border:1px solid var(--line);border-radius:13px;padding:13px 10px}.stat strong{display:block;color:var(--gold2);font-size:23px;font-weight:400}.stat span{font:9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 4px 12px}.section-head h3{font-size:18px;font-weight:400;margin:0}.section-head button,.linkbtn{border:0;background:none;color:var(--gold);font:11px Arial,sans-serif}
+.bottle{display:flex;gap:14px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.bottle-art{width:48px;min-width:48px;height:118px;border-radius:8px 8px 12px 12px;background:linear-gradient(90deg,#241017,#6a2638 48%,#351522);position:relative;border:1px solid #956171;box-shadow:inset 4px 0 8px #0005}
+.bottle-art:before{content:"";position:absolute;top:-14px;left:15px;width:18px;height:18px;background:#a98b58;border-radius:3px 3px 0 0}.bottle-art:after{content:"";position:absolute;left:5px;right:5px;top:44px;height:29px;border:1px solid #d6bd8b88;background:#e6d6b51a}
+.bottle-info{flex:1;min-width:0}.bottle-info h4{font-size:16px;font-weight:400;margin:1px 0 4px}.meta{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}.window{font:11px Arial,sans-serif;color:var(--gold2);margin-top:11px}.status{display:inline-block;font:9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#160e13f2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}
+.navinner{width:min(760px,100%);display:flex;justify-content:space-around}.navbtn{border:0;background:none;color:var(--muted);font:10px Arial,sans-serif;padding:7px 12px}.navbtn b{display:block;font-size:19px;font-weight:400;margin-bottom:4px}.navbtn.active{color:var(--gold)}
+.page{display:none}.page.active{display:block}
+.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea{width:100%;background:#160e13;border:1px solid var(--line);border-radius:9px;color:var(--cream);padding:12px;outline:none;font:13px Arial,sans-serif}
+.primary{background:linear-gradient(135deg,#a87845,#d8b878);color:#211319;border:0;border-radius:10px;padding:12px 16px;font:12px Arial,sans-serif;font-weight:bold;letter-spacing:.4px}
+.secondary{background:#2b1821;color:var(--gold2);border:1px solid #704052;border-radius:10px;padding:11px 14px;font:11px Arial,sans-serif}
+.empty{padding:28px 18px;text-align:center;border:1px dashed #60404b;border-radius:14px;color:var(--muted);font:12px/1.6 Arial,sans-serif}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.detail h2{font-weight:400;font-size:24px;margin:4px 0}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.detailgrid div{border-top:1px solid var(--line);padding-top:9px}.detailgrid label,.field label{display:block;font:9px Arial,sans-serif;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}.detailgrid strong{font:13px Arial,sans-serif;color:var(--gold2);font-weight:400}
+.field{margin:12px 0}.field textarea{min-height:76px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{width:min(760px,100%);max-height:92vh;overflow:auto;background:#1a1016;border:1px solid #68404e;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h2{font-weight:400;margin:0 0 14px}.close{background:none;border:0;color:var(--gold);font-size:23px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.smallnote{font:10px/1.5 Arial,sans-serif;color:var(--muted);margin:14px 3px}
+.tasting{padding:12px 0;border-bottom:1px solid var(--line);font:12px/1.5 Arial,sans-serif}.tasting strong{color:var(--gold2);font-weight:400}
+@media(min-width:650px){header{padding-top:38px}main{padding-bottom:50px}.modal{align-items:center}.sheet{border-radius:20px;max-height:85vh}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Collection personnelle · Depuis 2026</div><h1>Ma <span>Cave</span></h1><div class="subtitle">LE TEMPS FAIT LE VIN. LA PATIENCE FAIT LE RESTE.</div></header>
+<main>
+<div class="topline"><span class="eyebrow">Carnet de garde</span><span class="date" id="today"></span></div>
+<section class="page active" id="home">
+<div class="hero"><small>Bienvenue dans votre cave</small><h2>Chaque bouteille a son moment.</h2><p>Suivez vos bouteilles, leurs fenêtres de dégustation et les souvenirs qu’elles laissent.</p></div>
+<div class="stats"><div class="stat"><strong id="countCellar">1</strong><span>Bouteilles en cave</span></div><div class="stat"><strong id="countReady">0</strong><span>À boire bientôt</span></div><div class="stat"><strong id="totalValue">18 €</strong><span>Valeur d'achat</span></div></div>
+<div class="section-head"><h3>À surveiller</h3><button onclick="showPage('cellar')">Voir la cave →</button></div>
+<div id="upcoming"></div>
+<div class="smallnote">Les fenêtres de dégustation sont des estimations : elles pourront être ajustées au fil de vos bouteilles et de leur évolution.</div>
+</section>
+<section class="page" id="cellar">
+<div class="section-head"><h3>Ma collection</h3><button onclick="openForm()">＋ Ajouter</button></div>
+<div class="toolbar"><input id="search" placeholder="Rechercher un vin, une appellation…" oninput="renderCellar()"><select id="filter" onchange="renderCellar()" style="max-width:130px"><option value="all">Tous</option><option value="cellar">En cave</option><option value="opened">Ouvert</option><option value="finished">Terminés</option></select></div>
+<div id="bottleList"></div>
+</section>
+<section class="page" id="history">
+<div class="section-head"><h3>Journal de dégustation</h3></div><div id="historyList"></div>
+<p class="smallnote">Ouvrez une fiche bouteille pour ajouter une note de dégustation. Votre historique reste enregistré sur cet appareil.</p>
+</section>
+<section class="page" id="settings">
+<div class="section-head"><h3>Mon carnet</h3></div>
+<div class="detail"><h2>Sauvegarde & données</h2><p class="smallnote">Vos données sont enregistrées dans le navigateur de cet iPhone. Exportez régulièrement une sauvegarde JSON pour ne rien perdre.</p><div class="actions"><button class="primary" onclick="exportData()">Exporter ma cave</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importer une sauvegarde</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></div>
+<div class="detail"><h2>À propos</h2><p class="smallnote">Ma Cave · Carnet personnel de garde. Version 1.0. Fonctionne hors connexion après son premier chargement.</p></div>
+</section>
+</main>
+<nav><div class="navinner"><button class="navbtn active" data-page="home" onclick="showPage('home')"><b>⌂</b>Accueil</button><button class="navbtn" data-page="cellar" onclick="showPage('cellar')"><b>♜</b>Ma cave</button><button class="navbtn" data-page="history" onclick="showPage('history')"><b>◷</b>Journal</button><button class="navbtn" data-page="settings" onclick="showPage('settings')"><b>⚙</b>Réglages</button></div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Ajouter une bouteille</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const KEY='ma-cave-v1';
+const seed=[{id:1,name:'Château Laffitte Carcasset',vintage:2024,appellation:'Saint-Estèphe · Bordeaux',price:18,from:2028,peak:'2030–2033',until:2036,status:'cellar',grapes:'Cabernet Sauvignon, Merlot',pairings:'Magret de canard, côte de bœuf, agneau rôti, bœuf mijoté, fromages affinés.',storage:'À conserver couchée, à l’abri de la lumière et des variations de température, idéalement autour de 12 °C.',notes:'Fenêtre indicative à confirmer selon l’évolution du millésime.' ,tastings:[]}];
+let wines=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||seed}catch(e){return seed}}
+function save(){localStorage.setItem(KEY,JSON.stringify(wines));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function bottleCard(w){return `<article class="bottle" onclick="showDetail(${w.id})"><div class="bottle-art"></div><div class="bottle-info"><h4>${esc(w.name)}</h4><div class="meta">${esc(w.vintage)} · ${esc(w.appellation)}</div><div class="window">Dégustation : ${esc(w.from||'—')} · Apogée ${esc(w.peak||'à définir')}</div><span class="status">${w.status==='cellar'?'● En cave':w.status==='opened'?'● Ouvert':'● Terminé'}</span></div></article>`}
+function renderAll(){let cellar=wines.filter(w=>w.status==='cellar'),year=new Date().getFullYear();document.getElementById('countCellar').textContent=cellar.length;document.getElementById('countReady').textContent=cellar.filter(w=>Number(w.from)<=year+1).length;document.getElementById('totalValue').textContent=cellar.reduce((a,w)=>a+(Number(w.price)||0),0).toLocaleString('fr-FR')+' €';document.getElementById('upcoming').innerHTML=cellar.length?cellar.slice().sort((a,b)=>(a.from||9999)-(b.from||9999)).slice(0,3).map(bottleCard).join(''):'<div class="empty">Votre cave est vide pour le moment.</div>';renderCellar();renderHistory()}
+function renderCellar(){let q=(document.getElementById('search')?.value||'').toLowerCase(),f=document.getElementById('filter')?.value||'all';let arr=wines.filter(w=>(f==='all'||w.status===f)&&(`${w.name} ${w.vintage} ${w.appellation}`).toLowerCase().includes(q));document.getElementById('bottleList').innerHTML=arr.length?arr.map(bottleCard).join(''):'<div class="empty">Aucune bouteille ne correspond à cette recherche.<br>Ajoutez votre première bouteille avec le bouton ＋.</div>'}
+function renderHistory(){let entries=[];wines.forEach(w=>(w.tastings||[]).forEach(t=>entries.push({...t,wine:w.name,vintage:w.vintage})));entries.sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('historyList').innerHTML=entries.length?entries.map(t=>`<div class="tasting"><strong>${esc(t.wine)} ${esc(t.vintage)}</strong><br>${esc(t.date)} · ${esc(t.note)}</div>`).join(''):'<div class="empty">Aucune dégustation enregistrée pour le moment.</div>'}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='cellar')renderCellar()}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openForm(id){let w=wines.find(x=>x.id===id)||{};openModal(id?'Modifier la bouteille':'Ajouter une bouteille',`<form onsubmit="saveWine(event,${id||'null'})">
+<div class="field"><label>Nom du vin</label><input name="name" required value="${esc(w.name||'')}" placeholder="Ex. Château …"></div>
+<div class="formgrid"><div class="field"><label>Millésime</label><input name="vintage" type="number" min="1900" max="2100" required value="${esc(w.vintage||'')}"></div><div class="field"><label>Prix d'achat (€)</label><input name="price" type="number" min="0" step=".01" value="${esc(w.price??'')}"></div></div>
+<div class="field"><label>Appellation / région</label><input name="appellation" value="${esc(w.appellation||'')}" placeholder="Ex. Saint-Estèphe · Bordeaux"></div>
+<div class="formgrid"><div class="field"><label>Début de dégustation</label><input name="from" type="number" min="1900" max="2100" value="${esc(w.from||'')}"></div><div class="field"><label>Apogée estimée</label><input name="peak" value="${esc(w.peak||'')}" placeholder="2030–2033"></div></div>
+<div class="field"><label>Fin de fenêtre estimée</label><input name="until" type="number" min="1900" max="2200" value="${esc(w.until||'')}"></div>
+<div class="field"><label>Accords mets & vins</label><textarea name="pairings">${esc(w.pairings||'')}</textarea></div>
+<div class="field"><label>Conseils de conservation</label><textarea name="storage">${esc(w.storage||'')}</textarea></div>
+<div class="field"><label>Notes</label><textarea name="notes">${esc(w.notes||'')}</textarea></div>
+<div class="field"><label>Statut</label><select name="status"><option value="cellar" ${w.status!=='opened'&&w.status!=='finished'?'selected':''}>En cave</option><option value="opened" ${w.status==='opened'?'selected':''}>Ouvert</option><option value="finished" ${w.status==='finished'?'selected':''}>Terminé</option></select></div>
+<div class="actions"><button class="primary" type="submit">Enregistrer la bouteille</button><button type="button" class="secondary" onclick="closeModal()">Annuler</button></div></form>`)}
+function saveWine(e,id){e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());d.vintage=Number(d.vintage);d.price=Number(d.price)||0;d.from=Number(d.from)||'';d.until=Number(d.until)||'';if(id){let old=wines.find(w=>w.id===id);Object.assign(old,d)}else wines.push({...d,id:Date.now(),tastings:[]});save();closeModal();showPage('cellar')}
+function showDetail(id){let w=wines.find(x=>x.id===id);if(!w)return;openModal('Fiche bouteille',`<div class="detail"><div class="eyebrow">${esc(w.appellation)}</div><h2>${esc(w.name)}</h2><div class="meta">Millésime ${esc(w.vintage)} · Achat ${esc(w.price)} €</div><div class="detailgrid"><div><label>À partir de</label><strong>${esc(w.from||'À définir')}</strong></div><div><label>Apogée</label><strong>${esc(w.peak||'À définir')}</strong></div><div><label>Jusqu'à</label><strong>${esc(w.until||'À définir')}</strong></div><div><label>Statut</label><strong>${w.status==='cellar'?'En cave':w.status==='opened'?'Ouvert':'Terminé'}</strong></div></div><div class="field"><label>Accords mets & vins</label><div class="smallnote">${esc(w.pairings||'Non renseignés')}</div></div><div class="field"><label>Conservation</label><div class="smallnote">${esc(w.storage||'Non renseignée')}</div></div><div class="field"><label>Notes</label><div class="smallnote">${esc(w.notes||'—')}</div></div><div class="actions"><button class="primary" onclick="openForm(${id})">Modifier</button><button class="secondary" onclick="addTasting(${id})">＋ Note de dégustation</button><button class="secondary" onclick="deleteWine(${id})">Supprimer</button></div></div>`)}
+function addTasting(id){let w=wines.find(x=>x.id===id);openModal('Ajouter une dégustation',`<form onsubmit="saveTasting(event,${id})"><div class="field"><label>Date</label><input type="date" name="date" required value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Votre impression</label><textarea name="note" required placeholder="Arômes, structure, évolution, accord…"></textarea></div><div class="actions"><button class="primary">Enregistrer</button></div></form>`)}
+function saveTasting(e,id){e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());let w=wines.find(x=>x.id===id);w.tastings=w.tastings||[];w.tastings.push(d);save();closeModal();showPage('history')}
+function deleteWine(id){if(confirm('Supprimer définitivement cette bouteille ?')){wines=wines.filter(w=>w.id!==id);save();closeModal()}}
+function exportData(){let blob=new Blob([JSON.stringify(wines,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ma-cave-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(confirm('Remplacer la cave actuelle par cette sauvegarde ?')){wines=d;save();alert('Sauvegarde importée.')}}catch(x){alert('Fichier de sauvegarde invalide.')}};r.readAsText(f);e.target.value=''}
+document.getElementById('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderAll();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
